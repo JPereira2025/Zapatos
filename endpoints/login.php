@@ -63,16 +63,9 @@ try {
 
     if ($row = $result->fetch_assoc()) {
         $stored = $row['password'];
-        $ok = false;
         
-        // Soporta hashes con password_verify o comparación en texto plano
+        // Solo verificar con password_verify (requiere hash)
         if (password_verify($password, $stored)) {
-            $ok = true;
-        } elseif ($password === $stored) {
-            $ok = true;
-        }
-
-        if ($ok) {
             // Eliminar la contraseña del array antes de enviarlo
             unset($row['password']);
             echo json_encode([
@@ -90,4 +83,3 @@ try {
     http_response_code(500);
     echo json_encode(['success' => false, 'message' => 'Error interno: ' . $e->getMessage()]);
 }
-?>
